@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>SaarsGPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home"><i>S</i> Saars<span>GPT</span></a>
+      <button class="new" data-page="characters">＋ New chat</button>
+      <small>WORKSPACE</small>
+      <button class="nav active" data-page="home">⌂　Discover</button>
+      <button class="nav" data-page="chats">▤　My chats</button>
+      <button class="nav" data-page="characters">♙　Characters</button>
+      <button class="nav" data-page="group">♧　Groupchat</button>
+      <small class="spaced">SPECIAL MODES</small>
+      <button class="nav" data-page="roleplay">✧　Roleplay</button>
+      <button class="nav" data-page="nation">◎　Be the Nation</button>
+      <button class="nav" data-page="akinator">◈　Akinator AI</button>
+      <div class="user"><i>S</i><div><b>SaarsGPT</b><small>Your own chat universe</small></div></div>
+    </aside>
+    <main>
+      <header><span class="mobile">SaarsGPT</span><div>Workspace　/　<b id="crumb">Discover</b></div><small id="status">● Checking AI…</small></header>
+      <section id="view"></section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="/src.js"></script>
+</body>
+</html>
