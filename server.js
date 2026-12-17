@@ -9,7 +9,23 @@ dotenv.config();
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3001;
+
 app.use(helmet({ contentSecurityPolicy: false }));
+
+// Allow the GitHub Pages frontend to call this API.
+const allowedOrigin = "https://saarsgpt.github.io";
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin === allowedOrigin) {
+    res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
 app.use(express.json({ limit: "40kb" }));
 app.use("/api/", rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: "draft-7", legacyHeaders: false }));
 
@@ -19,7 +35,7 @@ app.get("/api/health", (_req, res) => {
 
 app.post("/api/chat", async (req, res) => {
   const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: "AI is not configured yet. Add OPENAI_API_KEY to your private .env file." });
+  if (!apiKey) return res.status(503).json({ error: "AI is not configured yet. Add OPENAI_API_KEY in the Render environment settings." });
   const { instructions, messages } = req.body || {};
   if (typeof instructions !== "string" || !Array.isArray(messages) || messages.length === 0 || messages.length > 30) {
     return res.status(400).json({ error: "Invalid chat request." });
@@ -60,4 +76,4 @@ app.get("*", (_req, res) => {
   });
 });
 
-app.listen(PORT, () => console.log(`SaarsGPT server running on http://localhost:${PORT}`));
+app.listen(PORT, "0.0.0.0", () => console.log(`SaarsGPT server running on port ${PORT}`));
