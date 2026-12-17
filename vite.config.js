@@ -1,8 +1,7 @@
 import { defineConfig } from "vite";
+
 export default defineConfig({
-  server: {
-    proxy: {
-      "/api": "http://localhost:3001"
-    }
-  }
+  // This is a GitHub Pages project site, not a user/organization site.
+  base: "/SaarsGPT/",
+  build: { outDir: "dist", emptyOutDir: true }
 });
